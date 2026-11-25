@@ -1,7 +1,3 @@
-"""
-config.py
-Конфигурация проекта с прямыми путями к UNLP 2025 Shared Task.
-"""
 
 import os
 import glob

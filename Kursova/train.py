@@ -1,9 +1,3 @@
-"""
-train.py
-Скрипт обучения модели BiLSTM + Attention на реальных данных
-unlp-2025-shared-task/data/techniques_classification/train.parquet
-"""
-
 import os
 import pandas as pd
 import numpy as np
