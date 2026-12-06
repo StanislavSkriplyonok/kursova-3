@@ -1,0 +1,406 @@
+# Candidates for the hate / abuse lexicon (auto-generated).
+# Review: delete every line that is NOT an insult, hate speech
+# or dehumanization. Words are matched as prefixes (stems).
+# Save the cleaned file as hate_lexicon.txt (same format).
+# Text after '#' on a line is ignored.
+
+підар   # in_spans=10 outside=0 forms: підари, підарів, підарами
+толин   # in_spans=7 outside=0 forms: толинг, толингом
+пидар   # in_spans=5 outside=0 forms: пидар, пидарасами, пидарасы
+хроба   # in_spans=5 outside=0 forms: хробак, хробаки, хробаків
+хохлы   # in_spans=5 outside=0 forms: хохлы
+нахре   # in_spans=4 outside=0 forms: нахрен
+блять   # in_spans=4 outside=0 forms: блять
+пизде   # in_spans=4 outside=0 forms: пиздец, пиздеть
+олинг   # in_spans=4 outside=0 forms: олинг, олинга
+спизд   # in_spans=3 outside=0 forms: спиздити, спиздил, спиздили
+мозг   # in_spans=3 outside=0 forms: мозг
+мразо   # in_spans=3 outside=0 forms: мразота, мразот
+мимим   # in_spans=3 outside=0 forms: мимимишностью, мимими, мимимишное
+созер   # in_spans=3 outside=0 forms: созерцаете, созерцателей
+нечто   # in_spans=3 outside=0 forms: нечто
+суета   # in_spans=3 outside=0 forms: суета
+обіср   # in_spans=3 outside=0 forms: обісрались, обісратися, обісраним
+пздц   # in_spans=3 outside=0 forms: пздц
+ублюд   # in_spans=3 outside=0 forms: ублюдки, ублюдочную
+нікче   # in_spans=3 outside=0 forms: нікчеми, нікчемного, нікчемною
+вотса   # in_spans=3 outside=0 forms: вотсапу
+русня   # in_spans=16 outside=2 forms: русня, руснявою, русняве
+нажда   # in_spans=2 outside=0 forms: наждак
+зачер   # in_spans=2 outside=0 forms: зачеркнуто
+зіроч   # in_spans=2 outside=0 forms: зірочками, зірочка
+пидоз   # in_spans=2 outside=0 forms: пидозру
+морду   # in_spans=2 outside=0 forms: мордують, морду
+отчая   # in_spans=2 outside=0 forms: отчаяния, отчаянии
+лівац   # in_spans=2 outside=0 forms: лівацької, лівацьких
+палал   # in_spans=2 outside=0 forms: палали, палала
+всьо   # in_spans=2 outside=0 forms: всьо
+кухню   # in_spans=2 outside=0 forms: кухню
+харкн   # in_spans=2 outside=0 forms: харкнуть, харкнув
+скот   # in_spans=2 outside=0 forms: скот
+сдохн   # in_spans=2 outside=0 forms: сдохнуть, сдохнут
+нехуй   # in_spans=2 outside=0 forms: нехуй
+стадо   # in_spans=2 outside=0 forms: стадо
+отраб   # in_spans=2 outside=0 forms: отрабатывать, отработал
+князь   # in_spans=2 outside=0 forms: князь
+помой   # in_spans=2 outside=0 forms: помойка, помойке
+нытьё   # in_spans=2 outside=0 forms: нытьём, нытьё
+сует   # in_spans=2 outside=0 forms: сует
+тупые   # in_spans=2 outside=0 forms: тупые
+тупа   # in_spans=2 outside=0 forms: тупа
+бульб   # in_spans=2 outside=0 forms: бульбашенка, бульбашці
+пальц   # in_spans=2 outside=0 forms: пальца, пальцями
+шарий   # in_spans=2 outside=0 forms: шарий
+обнул   # in_spans=2 outside=0 forms: обнулити, обнуляє
+плюва   # in_spans=2 outside=0 forms: плювати
+врет   # in_spans=2 outside=0 forms: врет
+мерзе   # in_spans=2 outside=0 forms: мерзенним, мерзенних
+оркам   # in_spans=2 outside=0 forms: орками
+дупу   # in_spans=2 outside=0 forms: дупу
+жена   # in_spans=2 outside=0 forms: жена
+укрон   # in_spans=2 outside=0 forms: укронацисты, укронацистских
+посіп   # in_spans=2 outside=0 forms: посіпак, посіпака
+тупая   # in_spans=2 outside=0 forms: тупая
+путьк   # in_spans=2 outside=0 forms: путька, путьки
+кошар   # in_spans=2 outside=0 forms: кошарою, кошари
+ограб   # in_spans=2 outside=0 forms: ограбивший, ограбила
+убира   # in_spans=2 outside=0 forms: убирайтесь, убираться
+мразь   # in_spans=2 outside=0 forms: мразь
+блядь   # in_spans=2 outside=0 forms: блядь
+канон   # in_spans=2 outside=0 forms: канонов, канонической
+хуєсо   # in_spans=2 outside=0 forms: хуєсоси, хуєсосії
+двіж   # in_spans=2 outside=0 forms: двіж
+каблу   # in_spans=2 outside=0 forms: каблуках, каблуками
+мокше   # in_spans=2 outside=0 forms: мокше, мокшей
+ужас   # in_spans=2 outside=0 forms: ужас
+страд   # in_spans=2 outside=0 forms: страдают, страдания
+опуда   # in_spans=2 outside=0 forms: опудало
+дерьм   # in_spans=2 outside=0 forms: дерьмо
+урок   # in_spans=2 outside=0 forms: урок
+унита   # in_spans=2 outside=0 forms: унитаза, унитаз
+ₚоzzї   # in_spans=2 outside=0 forms: ₚоzzїїяни, ₚоzzїї
+лысом   # in_spans=2 outside=0 forms: лысому
+ватни   # in_spans=2 outside=0 forms: ватниками, ватники
+шлюха   # in_spans=2 outside=0 forms: шлюха
+гидот   # in_spans=2 outside=0 forms: гидотну, гидоту
+вдихн   # in_spans=2 outside=0 forms: вдихнули
+рашис   # in_spans=16 outside=4 forms: рашистів, рашисти, рашистам
+клоун   # in_spans=4 outside=1 forms: клоун, клоуном, клоуны
+мозго   # in_spans=3 outside=1 forms: мозговий, мозговой, мозгов
+тупо   # in_spans=3 outside=1 forms: тупо
+кожне   # in_spans=3 outside=1 forms: кожне
+груст   # in_spans=3 outside=1 forms: грустно, грустным, грустные
+развя   # in_spans=3 outside=1 forms: развязывания, развязаны
+рушит   # in_spans=3 outside=1 forms: рушится
+карте   # in_spans=3 outside=1 forms: картельный
+кацап   # in_spans=19 outside=8 forms: кацапи, кацапам, кацап
+болот   # in_spans=5 outside=2 forms: болотах, болота, болотяним
+конче   # in_spans=4 outside=2 forms: кончене, кончена, кончені
+непре   # in_spans=4 outside=2 forms: непрестанное, непрестанном, непрекращающейся
+челле   # in_spans=2 outside=1 forms: челленджер
+нелюд   # in_spans=2 outside=1 forms: нелюдив, нелюдську
+играт   # in_spans=2 outside=1 forms: играть
+пидор   # in_spans=2 outside=1 forms: пидоров, пидору
+банди   # in_spans=2 outside=1 forms: бандитов
+підор   # in_spans=2 outside=1 forms: підора, підором
+сорос   # in_spans=2 outside=1 forms: соросята
+инток   # in_spans=2 outside=1 forms: интоксикация
+свино   # in_spans=2 outside=1 forms: свинособак, свинопсам
+пломб   # in_spans=2 outside=1 forms: пломбира, пломбир
+сарка   # in_spans=2 outside=1 forms: сарказм
+кухня   # in_spans=2 outside=1 forms: кухня, кухнях
+кухне   # in_spans=2 outside=1 forms: кухне
+сибир   # in_spans=2 outside=1 forms: сибирь
+умеет   # in_spans=2 outside=1 forms: умеете, умеет
+офисн   # in_spans=2 outside=1 forms: офисный, офисные
+хайп   # in_spans=2 outside=1 forms: хайп
+прият   # in_spans=2 outside=1 forms: приятных, приятно
+сумас   # in_spans=2 outside=1 forms: сумасшедших, сумасшедшую
+нациз   # in_spans=2 outside=1 forms: нацизмом, нацизм
+расис   # in_spans=2 outside=1 forms: расист, расистів
+дарма   # in_spans=2 outside=1 forms: дарма
+погру   # in_spans=2 outside=1 forms: погружение, погрузить
+сенса   # in_spans=2 outside=1 forms: сенсация, сенсацией
+рота   # in_spans=2 outside=1 forms: рота
+дива   # in_spans=2 outside=1 forms: дива
+стыдн   # in_spans=2 outside=1 forms: стыдно
+войн   # in_spans=2 outside=1 forms: войн
+внеза   # in_spans=2 outside=1 forms: внезапно
+ждём   # in_spans=2 outside=1 forms: ждём
+горе   # in_spans=2 outside=1 forms: горе
+недор   # in_spans=2 outside=1 forms: недорозвиненими, недоречно
+нерву   # in_spans=2 outside=1 forms: нервуйте, нервують
+сраль   # in_spans=2 outside=1 forms: сральник
+нрави   # in_spans=2 outside=1 forms: нравится
+чувак   # in_spans=2 outside=1 forms: чувака, чувак
+русак   # in_spans=2 outside=1 forms: русаків
+дурак   # in_spans=2 outside=1 forms: дурака
+выеб   # in_spans=2 outside=1 forms: выеб
+шкода   # in_spans=2 outside=1 forms: шкода
+черны   # in_spans=2 outside=1 forms: черный, чернышова
+лучша   # in_spans=2 outside=1 forms: лучшая
+однуш   # in_spans=2 outside=1 forms: однушки
+манья   # in_spans=2 outside=1 forms: маньяка, маньяк
+злоді   # in_spans=2 outside=1 forms: злодій, злодія
+вылез   # in_spans=2 outside=1 forms: вылезал, вылез
+лысый   # in_spans=2 outside=1 forms: лысый
+душев   # in_spans=2 outside=1 forms: душевный, душевных
+нація   # in_spans=2 outside=1 forms: нація
+хорон   # in_spans=2 outside=1 forms: хоронили, хоронит
+помьо   # in_spans=2 outside=1 forms: помьот
+видих   # in_spans=2 outside=1 forms: видихнули
+окей   # in_spans=2 outside=1 forms: окей
+уходи   # in_spans=5 outside=3 forms: уходит, уходите, уходить
+каког   # in_spans=3 outside=2 forms: какого
+смішн   # in_spans=3 outside=2 forms: смішно
+сгово   # in_spans=3 outside=2 forms: сговор
+сакра   # in_spans=4 outside=4 forms: сакральным, сакральному, сакральный
+ухиля   # in_spans=3 outside=3 forms: ухилянтів, ухилянтов
+донос   # in_spans=3 outside=3 forms: доносе, доносы, доносит
+пора   # in_spans=3 outside=3 forms: пора
+богат   # in_spans=3 outside=3 forms: богатеньким, богаты, богатейших
+фашис   # in_spans=3 outside=3 forms: фашистку, фашистов, фашисты
+бунке   # in_spans=3 outside=3 forms: бункера, бункерах, бункерний
+взлет   # in_spans=2 outside=2 forms: взлетели, взлетела
+кажуч   # in_spans=2 outside=2 forms: кажучи
+риско   # in_spans=2 outside=2 forms: риском, рисков
+канік   # in_spans=2 outside=2 forms: канікули, канікулах
+шторм   # in_spans=2 outside=2 forms: шторм
+сидів   # in_spans=2 outside=2 forms: сидів
+сути   # in_spans=2 outside=2 forms: сути
+граду   # in_spans=2 outside=2 forms: градусов
+духа   # in_spans=2 outside=2 forms: духа
+корми   # in_spans=2 outside=2 forms: кормильцы, кормить
+втект   # in_spans=2 outside=2 forms: втекти
+деда   # in_spans=2 outside=2 forms: деда
+м’ясн   # in_spans=2 outside=2 forms: м’ясників, м’ясні
+важка   # in_spans=2 outside=2 forms: важка
+англо   # in_spans=2 outside=2 forms: англосаксам, англосаксонский
+привы   # in_spans=2 outside=2 forms: привык, привычка
+хату   # in_spans=2 outside=2 forms: хату
+роспр   # in_spans=2 outside=2 forms: роспропаганду, роспропаганди
+сдают   # in_spans=2 outside=2 forms: сдают
+иноаг   # in_spans=2 outside=2 forms: иноагент
+какая   # in_spans=2 outside=2 forms: какая
+планк   # in_spans=2 outside=2 forms: планктону, планктон
+спаст   # in_spans=2 outside=2 forms: спасти
+прору   # in_spans=2 outside=2 forms: прорубях, проруби
+зради   # in_spans=2 outside=2 forms: зради, зрадили
+руках   # in_spans=7 outside=8 forms: руках
+недов   # in_spans=4 outside=5 forms: недовіру, недовольна, недовольны
+тебе   # in_spans=7 outside=9 forms: тебе
+боеви   # in_spans=10 outside=13 forms: боевиков, боевики, боевика
+невин   # in_spans=3 outside=4 forms: невинными, невинным
+взгля   # in_spans=3 outside=4 forms: взгляд, взглядов
+трево   # in_spans=3 outside=4 forms: тревожно, тревогу, тревожность
+глаза   # in_spans=8 outside=11 forms: глазами, глаза
+кошел   # in_spans=2 outside=3 forms: кошельки
+видос   # in_spans=2 outside=3 forms: видосике, видосики
+nomer   # in_spans=2 outside=3 forms: nomercy
+ровно   # in_spans=2 outside=3 forms: ровно
+баран   # in_spans=2 outside=3 forms: баранов, барани
+прозр   # in_spans=2 outside=3 forms: прозревание, прозрів
+пацан   # in_spans=2 outside=3 forms: пацаны, пацани
+читаю   # in_spans=2 outside=3 forms: читаю, читают
+помст   # in_spans=2 outside=3 forms: помститися, помсти
+коали   # in_spans=2 outside=3 forms: коалиции
+боитс   # in_spans=2 outside=3 forms: боится
+крови   # in_spans=2 outside=3 forms: крови
+котик   # in_spans=2 outside=3 forms: котики, котик
+громк   # in_spans=2 outside=3 forms: громкая, громкие
+усіма   # in_spans=2 outside=3 forms: усіма
+выдум   # in_spans=2 outside=3 forms: выдуманные, выдумками
+ненаш   # in_spans=2 outside=3 forms: ненаши
+аркад   # in_spans=2 outside=3 forms: аркадьевича, аркадійович
+звони   # in_spans=2 outside=3 forms: звонил
+безна   # in_spans=2 outside=3 forms: безнаказанно, безнадежные
+хоть   # in_spans=4 outside=6 forms: хоть
+сомне   # in_spans=4 outside=6 forms: сомневаться, сомневаюсь, сомнения
+десь   # in_spans=5 outside=8 forms: десь
+преда   # in_spans=5 outside=8 forms: предатель, предателей, предателем
+родст   # in_spans=3 outside=5 forms: родственников, родственники, родственного
+донес   # in_spans=3 outside=5 forms: донесёт, донес, донесут
+воспр   # in_spans=3 outside=5 forms: воспринимать, воспринимается, воспринял
+сором   # in_spans=3 outside=5 forms: сорому, сором, соромно
+окопа   # in_spans=3 outside=5 forms: окопах, окопам
+уклон   # in_spans=3 outside=5 forms: уклонистов, уклонисты
+наёмн   # in_spans=3 outside=5 forms: наёмница, наёмников, наёмницу
+собак   # in_spans=6 outside=10 forms: собаки, собак, собаками
+жити   # in_spans=5 outside=9 forms: жити
+жизни   # in_spans=9 outside=16 forms: жизни
+кращі   # in_spans=2 outside=4 forms: кращій, кращі
+прям   # in_spans=2 outside=4 forms: прям
+намек   # in_spans=2 outside=4 forms: намек, намекнул
+якийс   # in_spans=2 outside=4 forms: якийсь
+парє   # in_spans=2 outside=4 forms: парє
+слыша   # in_spans=2 outside=4 forms: слышать
+куточ   # in_spans=2 outside=4 forms: куточків, куточку
+стоп   # in_spans=2 outside=4 forms: стоп
+вывез   # in_spans=2 outside=4 forms: вывезти, вывезли
+океан   # in_spans=2 outside=4 forms: океаном, океане
+трошк   # in_spans=2 outside=4 forms: трошки
+дійти   # in_spans=2 outside=4 forms: дійти
+выкла   # in_spans=2 outside=4 forms: выкладывают, выкладывающие
+пляшк   # in_spans=2 outside=4 forms: пляшку, пляшкою
+самоо   # in_spans=2 outside=4 forms: самоотдачу, самообманом
+непер   # in_spans=2 outside=4 forms: непередбачувані, неперевершеним
+згорі   # in_spans=2 outside=4 forms: згорів, згоріли
+турни   # in_spans=2 outside=4 forms: турникетов
+прізв   # in_spans=2 outside=4 forms: прізвище, прізвищем
+слово   # in_spans=8 outside=15 forms: слово, словом
+откуд   # in_spans=3 outside=6 forms: откуда
+знали   # in_spans=4 outside=8 forms: знали
+слову   # in_spans=4 outside=8 forms: слову
+мужик   # in_spans=5 outside=10 forms: мужик, мужики, мужика
+стара   # in_spans=4 outside=9 forms: старалась, старанність, стараются
+зачем   # in_spans=4 outside=9 forms: зачем
+выгля   # in_spans=3 outside=7 forms: выглядит, выглядел, выглядят
+накри   # in_spans=3 outside=7 forms: накриє, накрили, накрила
+ласка   # in_spans=3 outside=7 forms: ласка, ласкаво
+крути   # in_spans=2 outside=5 forms: крутить
+гарни   # in_spans=2 outside=5 forms: гарних, гарний
+детьм   # in_spans=2 outside=5 forms: детьми
+возбу   # in_spans=2 outside=5 forms: возбудился, возбуждения
+спасе   # in_spans=2 outside=5 forms: спасение, спасения
+тебя   # in_spans=2 outside=5 forms: тебя
+путь   # in_spans=2 outside=5 forms: путь
+носит   # in_spans=2 outside=5 forms: носителем, носит
+арген   # in_spans=2 outside=5 forms: аргентинці, аргентину
+подря   # in_spans=2 outside=5 forms: подряд
+apple   # in_spans=2 outside=5 forms: apple
+напев   # in_spans=2 outside=5 forms: напевно
+жуков   # in_spans=2 outside=5 forms: жукова
+ночи   # in_spans=2 outside=5 forms: ночи
+неміч   # in_spans=2 outside=5 forms: немічев, немічності
+ігнор   # in_spans=2 outside=5 forms: ігнорувати, ігнорується
+дават   # in_spans=2 outside=5 forms: давати, давать
+ніяко   # in_spans=2 outside=5 forms: ніякої
+непов   # in_spans=2 outside=5 forms: неповторимый, неповторимого
+подоб   # in_spans=6 outside=14 forms: подобного, подобных, подобаєтьс
+усвід   # in_spans=4 outside=10 forms: усвідомити, усвідомила
+близк   # in_spans=4 outside=10 forms: близким, близки
+увиде   # in_spans=6 outside=15 forms: увидеть
+вірим   # in_spans=3 outside=8 forms: віримо
+сумні   # in_spans=3 outside=8 forms: сумнів, сумніву, сумніватися
+кровь   # in_spans=3 outside=8 forms: кровь
+разго   # in_spans=5 outside=13 forms: разговоры, разговаривать, разговаривают
+ваші   # in_spans=4 outside=11 forms: ваші
+прагн   # in_spans=4 outside=11 forms: прагне, прагнення, прагнуть
+посте   # in_spans=2 outside=6 forms: постепенно, постеснялась
+удивл   # in_spans=2 outside=6 forms: удивлен, удивляюсь
+мабут   # in_spans=2 outside=6 forms: мабуть
+долі   # in_spans=2 outside=6 forms: долі
+утилі   # in_spans=2 outside=6 forms: утилізація, утилізувати
+чувст   # in_spans=2 outside=6 forms: чувствовать, чувство
+элитн   # in_spans=2 outside=6 forms: элитным, элитности
+загад   # in_spans=2 outside=6 forms: загадили, загадочный
+брехн   # in_spans=2 outside=6 forms: брехня
+буває   # in_spans=2 outside=6 forms: буває
+равно   # in_spans=2 outside=6 forms: равно
+трагі   # in_spans=2 outside=6 forms: трагікомедія, трагічних
+немно   # in_spans=2 outside=6 forms: немного, немножко
+приєм   # in_spans=2 outside=6 forms: приємно
+русоф   # in_spans=2 outside=6 forms: русофобія
+мама   # in_spans=2 outside=6 forms: мама
+воєнк   # in_spans=2 outside=6 forms: воєнкори, воєнком
+війно   # in_spans=2 outside=6 forms: війною
+краще   # in_spans=5 outside=14 forms: краще
+незла   # in_spans=5 outside=14 forms: незламні, незламний, незламна
+хвати   # in_spans=3 outside=9 forms: хватит
+непро   # in_spans=3 outside=9 forms: непросто, непростий, непростую
+банде   # in_spans=3 outside=9 forms: бандеровских, бандеровцы, бандеровцев
+пріго   # in_spans=3 outside=9 forms: прігожин, прігожина
+поїха   # in_spans=4 outside=12 forms: поїхали, поїхати
+заслу   # in_spans=5 outside=15 forms: заслужили, заслуги, заслуга
+хтось   # in_spans=6 outside=19 forms: хтось
+нашем   # in_spans=3 outside=10 forms: нашему, нашем
+лавро   # in_spans=3 outside=10 forms: лавров, лаврою
+хотіл   # in_spans=3 outside=10 forms: хотілось, хотіли, хотілося
+геноц   # in_spans=3 outside=10 forms: геноцида, геноцид, геноциду
+прика   # in_spans=3 outside=10 forms: прикасаются, приказал, приказывал
+покаж   # in_spans=2 outside=7 forms: покажет, покажем
+уважн   # in_spans=2 outside=7 forms: уважні, уважними
+щастя   # in_spans=2 outside=7 forms: щастя
+ввер   # in_spans=2 outside=7 forms: ввер
+здаєт   # in_spans=2 outside=7 forms: здається
+путем   # in_spans=2 outside=7 forms: путем
+хуже   # in_spans=2 outside=7 forms: хуже
+судя   # in_spans=2 outside=7 forms: судя
+мороз   # in_spans=2 outside=7 forms: мороз
+стари   # in_spans=2 outside=7 forms: старий, старикашки
+типа   # in_spans=2 outside=7 forms: типа
+нацис   # in_spans=4 outside=14 forms: нацистов, нацист, нацистській
+ничег   # in_spans=8 outside=27 forms: ничего
+остал   # in_spans=8 outside=27 forms: осталось, остальное, остальными
+прочи   # in_spans=3 outside=11 forms: прочими, прочие, прочих
+забир   # in_spans=3 outside=11 forms: забирати, забирай, забирают
+какие   # in_spans=3 outside=11 forms: какие
+нареш   # in_spans=3 outside=11 forms: нарешті
+метал   # in_spans=3 outside=11 forms: металлолома, металобрухт, металобрухту
+нибуд   # in_spans=3 outside=11 forms: нибудь
+ненав   # in_spans=5 outside=18 forms: ненависті, ненависть, ненавиджу
+сюди   # in_spans=2 outside=8 forms: сюди
+вигра   # in_spans=2 outside=8 forms: виграна, виграти
+сосед   # in_spans=2 outside=8 forms: соседей, соседи
+репре   # in_spans=2 outside=8 forms: репрессиях, репресій
+разво   # in_spans=2 outside=8 forms: разворачивание, развозит
+живот   # in_spans=2 outside=8 forms: животными, животина
+поход   # in_spans=2 outside=8 forms: поход, походу
+когос   # in_spans=2 outside=8 forms: когось
+пообі   # in_spans=2 outside=8 forms: пообіцяєте, пообіцяли
+преоб   # in_spans=2 outside=8 forms: преобразователи, преображение
+алког   # in_spans=2 outside=8 forms: алкоголем, алкоголіка
+жесто   # in_spans=2 outside=8 forms: жестокого, жестокий
+угрож   # in_spans=2 outside=8 forms: угрожает, угрожать
+безум   # in_spans=2 outside=8 forms: безумие, безумного
+жить   # in_spans=2 outside=8 forms: жить
+цілом   # in_spans=2 outside=8 forms: цілому
+рубри   # in_spans=2 outside=8 forms: рубрике, рубрику
+ходит   # in_spans=2 outside=8 forms: ходит
+давал   # in_spans=2 outside=8 forms: давал, давали
+какое   # in_spans=2 outside=8 forms: какое
+хочеш   # in_spans=2 outside=8 forms: хочеш
+найма   # in_spans=2 outside=8 forms: наймати, найманці
+айбок   # in_spans=2 outside=8 forms: айбокс
+кому   # in_spans=7 outside=25 forms: кому
+свиде   # in_spans=4 outside=15 forms: свидетелем, свидетель, свидетели
+всегд   # in_spans=6 outside=22 forms: всегда
+русск   # in_spans=21 outside=75 forms: русский, русского, русские
+кого   # in_spans=5 outside=19 forms: кого
+забуд   # in_spans=3 outside=12 forms: забудете, забудьте, забудь
+порош   # in_spans=3 outside=12 forms: порошенко, порошенка
+относ   # in_spans=3 outside=12 forms: относится
+нації   # in_spans=2 outside=9 forms: нації
+жорст   # in_spans=2 outside=9 forms: жорстоким, жорсткий
+чесно   # in_spans=2 outside=9 forms: чесно, чесності
+подви   # in_spans=2 outside=9 forms: подвиги
+новим   # in_spans=2 outside=9 forms: новим, новими
+розпа   # in_spans=2 outside=9 forms: розпалювання, розпалити
+винов   # in_spans=2 outside=9 forms: виноват
+одраз   # in_spans=2 outside=9 forms: одразу
+приде   # in_spans=2 outside=9 forms: придется
+думае   # in_spans=2 outside=9 forms: думаете, думает
+голуб   # in_spans=2 outside=9 forms: голубых, голубой
+взорв   # in_spans=2 outside=9 forms: взорвала, взорвался
+будьт   # in_spans=2 outside=9 forms: будьте
+обере   # in_spans=2 outside=9 forms: обережними, обережно
+мать   # in_spans=2 outside=9 forms: мать
+пытае   # in_spans=2 outside=9 forms: пытается
+взять   # in_spans=2 outside=9 forms: взять
+ніби   # in_spans=2 outside=9 forms: ніби
+описа   # in_spans=2 outside=9 forms: описати, описал
+рады   # in_spans=2 outside=9 forms: рады
+степа   # in_spans=2 outside=9 forms: степанов
+змогл   # in_spans=2 outside=9 forms: змогли
+кстат   # in_spans=3 outside=13 forms: кстати
+людьм   # in_spans=3 outside=13 forms: людьми
+stopr   # in_spans=7 outside=29 forms: stoprussizm, stoprussicism, stoprussia
+такой   # in_spans=7 outside=29 forms: такой
+світі   # in_spans=4 outside=18 forms: світі
+очень   # in_spans=19 outside=80 forms: очень
+снова   # in_spans=3 outside=14 forms: снова
+делае   # in_spans=3 outside=14 forms: делает, делаете
+лучши   # in_spans=3 outside=14 forms: лучших, лучшие
+набли   # in_spans=3 outside=14 forms: наближуйте, наближає, наближаймо
+бомби   # in_spans=2 outside=10 forms: бомбили
+бєлго   # in_spans=2 outside=10 forms: бєлгорода, бєлгородській

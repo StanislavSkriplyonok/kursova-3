@@ -1,0 +1,55 @@
+# Hate / abuse lexicon for the class mapping rule (variant B).
+# One stem per line, matched as a word prefix (lowercase).
+# Text after '#' is ignored.
+#
+# Inclusion criteria: ethnic / national / political slurs, dehumanizing
+# metaphors for people, strong personal insults, death wishes.
+# Not included: plain profanity without a target, mild insults,
+# emotional words and neutral words.
+ 
+# --- Homophobic slurs used as insults ---
+підар
+пидар
+підор
+пидор
+ 
+# --- Ethnic / national slurs and labels ---
+хохл
+кацап
+русн
+русак
+рашис
+укрон
+ватни
+мокш
+бульбаш
+болотян
+соросят
+ₚоzzї
+хунта
+нацис
+ 
+# --- Dehumanization ---
+хроба
+орки
+оркі
+оркам
+свинособ
+свинопс
+нелюд
+стадо
+ 
+# --- Strong personal insults ---
+мраз
+ублюд
+нікчем
+шлюх
+посіп
+гидот
+хуєсос
+путьк
+ 
+# --- Death wishes ---
+сдохн
+здохн
+ 

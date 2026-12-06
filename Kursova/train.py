@@ -1,77 +1,57 @@
+"""
+train.py
+Training of the neural models: lstm, bilstm, bilstm_attention.
+
+For each model:
+  - CrossEntropyLoss with class weights, Adam, gradient clipping;
+  - the best epoch is chosen by validation macro-F1 (early stopping);
+  - the best weights are saved to saved_models/<model>.pt;
+  - the training history is saved to results/training_history.json.
+
+Usage:
+    python train.py                       # train all three models
+    python train.py --models bilstm       # train only the selected models
+"""
+
+import argparse
+import json
 import os
-import pandas as pd
+import random
+import time
+
+import matplotlib.pyplot as plt
 import numpy as np
 import torch
 import torch.nn as nn
+from sklearn.metrics import accuracy_score, f1_score
 from torch.optim import Adam
-from torch.utils.data import DataLoader
-from sklearn.model_selection import train_test_split
-from sklearn.metrics import classification_report, accuracy_score, f1_score
 
 import config
 from data_preprocessing import (
     Vocabulary,
-    PropagandaDataset,
-    map_unlp_to_three_classes
+    compute_class_weights,
+    load_hate_lexicon,
+    load_train_data,
+    make_dataloader,
+    split_train_val,
 )
-from model import PropagandaBiLSTM
+from model import build_model, count_parameters
 
-def load_techniques_dataset(parquet_path: str):
-    """
-    Загружает train.parquet из репозитория UNLP 2025,
-    определяет колонки текста и техник, мапит их на 3 класса.
-    """
-    if not os.path.exists(parquet_path):
-        raise FileNotFoundError(f"Файл не найден: {parquet_path}")
+TRAINING_CURVES_PNG_PATH = os.path.join(config.RESULTS_DIR, "training_curves.png")
 
-    print(f"[INFO] Чтение датасета: {parquet_path}")
-    df = pd.read_parquet(parquet_path)
-    print(f"[INFO] Доступные колонки: {list(df.columns)}")
 
-    text_col = None
-    for candidate in ["text", "sentence", "content", "span_text", "message"]:
-        if candidate in df.columns:
-            text_col = candidate
-            break
-    if text_col is None:
-        text_col = df.columns[0]
+def set_seed(seed: int):
+    random.seed(seed)
+    np.random.seed(seed)
+    torch.manual_seed(seed)
+    torch.cuda.manual_seed_all(seed)
+    torch.backends.cudnn.deterministic = True
+    torch.backends.cudnn.benchmark = False
 
-    label_col = None
-    for candidate in ["technique", "label", "techniques", "class", "category"]:
-        if candidate in df.columns:
-            label_col = candidate
-            break
-    if label_col is None:
-        label_col = df.columns[1]
-
-    print(f"[INFO] Выбраны колонки: текст -> '{text_col}', метка -> '{label_col}'")
-
-    texts = []
-    labels = []
-
-    for _, row in df.iterrows():
-        t = str(row[text_col]).strip()
-        if not t:
-            continue
-
-        raw_label = row[label_col]
-        if isinstance(raw_label, (list, np.ndarray)):
-            mapped_lbl = config.LABEL_TO_ID["white"]
-            for l in raw_label:
-                m = map_unlp_to_three_classes(l)
-                if m > mapped_lbl:
-                    mapped_lbl = m
-        else:
-            mapped_lbl = map_unlp_to_three_classes(raw_label)
-
-        texts.append(t)
-        labels.append(mapped_lbl)
-
-    return texts, labels
 
 def train_epoch(model, dataloader, criterion, optimizer, device):
     model.train()
-    total_loss = 0.0
+    total_loss, n_samples = 0.0, 0
     all_preds, all_labels = [], []
 
     for batch in dataloader:
@@ -82,23 +62,26 @@ def train_epoch(model, dataloader, criterion, optimizer, device):
         logits, _ = model(input_ids)
         loss = criterion(logits, labels)
         loss.backward()
+        nn.utils.clip_grad_norm_(model.parameters(), config.GRAD_CLIP_NORM)
         optimizer.step()
 
-        total_loss += loss.item()
-        preds = torch.argmax(logits, dim=1).detach().cpu().numpy()
-        all_preds.extend(preds)
-        all_labels.extend(labels.detach().cpu().numpy())
+        total_loss += loss.item() * labels.size(0)
+        n_samples += labels.size(0)
+        all_preds.extend(logits.argmax(dim=1).detach().cpu().tolist())
+        all_labels.extend(labels.detach().cpu().tolist())
 
     return (
-        total_loss / len(dataloader),
+        total_loss / n_samples,
         accuracy_score(all_labels, all_preds),
-        f1_score(all_labels, all_preds, average="macro", zero_division=0)
+        f1_score(all_labels, all_preds, average="macro", zero_division=0),
     )
 
-def evaluate(model, dataloader, criterion, device):
+
+def evaluate_epoch(model, dataloader, criterion, device):
+    """Returns loss, accuracy, macro-F1, true labels, predictions, probabilities."""
     model.eval()
-    total_loss = 0.0
-    all_preds, all_labels = [], []
+    total_loss, n_samples = 0.0, 0
+    all_preds, all_labels, all_probs = [], [], []
 
     with torch.no_grad():
         for batch in dataloader:
@@ -108,87 +91,175 @@ def evaluate(model, dataloader, criterion, device):
             logits, _ = model(input_ids)
             loss = criterion(logits, labels)
 
-            total_loss += loss.item()
-            preds = torch.argmax(logits, dim=1).cpu().numpy()
-            all_preds.extend(preds)
-            all_labels.extend(labels.cpu().numpy())
+            total_loss += loss.item() * labels.size(0)
+            n_samples += labels.size(0)
+            all_preds.extend(logits.argmax(dim=1).cpu().tolist())
+            all_labels.extend(labels.cpu().tolist())
+            all_probs.extend(torch.softmax(logits, dim=1).cpu().tolist())
 
     return (
-        total_loss / len(dataloader),
+        total_loss / n_samples,
         accuracy_score(all_labels, all_preds),
         f1_score(all_labels, all_preds, average="macro", zero_division=0),
-        all_labels,
-        all_preds
+        np.array(all_labels),
+        np.array(all_preds),
+        np.array(all_probs),
     )
 
-def main():
-    print("=" * 60)
-    print(" Обучение модели на UNLP 2025: techniques_classification")
-    print("=" * 60)
-    print(f"Используемое устройство: {config.DEVICE}")
-    if config.DEVICE.type == "cuda":
-        print(f"Видеокарта: {torch.cuda.get_device_name(0)}")
 
-    texts, labels = load_techniques_dataset(config.TRAIN_PARQUET_PATH)
-    print(f"Всего загружено записей: {len(texts)}")
+def train_model(model_name, vocab, train_df, val_df, class_weights, device):
+    """Train one model and return its history and summary."""
+    # The same seed for every model makes the comparison fair
+    set_seed(config.SEED)
 
-    counts = pd.Series(labels).value_counts().to_dict()
-    for class_id, count in counts.items():
-        print(f"  - {config.ID_TO_LABEL[class_id]}: {count} примеров")
-
-    train_texts, val_texts, train_labels, val_labels = train_test_split(
-        texts, labels, test_size=0.15, random_state=42, stratify=labels
+    train_loader = make_dataloader(
+        train_df["content"].tolist(), train_df["label"].tolist(),
+        vocab, shuffle=True,
+    )
+    val_loader = make_dataloader(
+        val_df["content"].tolist(), val_df["label"].tolist(),
+        vocab, shuffle=False,
     )
 
-    vocab = Vocabulary()
-    vocab.build_vocab(train_texts, max_size=config.MAX_VOCAB_SIZE)
-    vocab.save(config.VOCAB_SAVE_PATH)
-    print(f"Словарь сохранен: {config.VOCAB_SAVE_PATH} (размер: {len(vocab)})")
+    model = build_model(model_name, vocab_size=len(vocab)).to(device)
+    n_params = count_parameters(model)
 
-    train_ds = PropagandaDataset(train_texts, train_labels, vocab, max_len=config.MAX_SEQUENCE_LENGTH)
-    val_ds = PropagandaDataset(val_texts, val_labels, vocab, max_len=config.MAX_SEQUENCE_LENGTH)
+    weight = class_weights.to(device) if config.USE_CLASS_WEIGHTS else None
+    criterion = nn.CrossEntropyLoss(weight=weight)
+    optimizer = Adam(model.parameters(), lr=config.LEARNING_RATE,
+                     weight_decay=config.WEIGHT_DECAY)
 
-    train_loader = DataLoader(train_ds, batch_size=config.BATCH_SIZE, shuffle=True)
-    val_loader = DataLoader(val_ds, batch_size=config.BATCH_SIZE, shuffle=False)
+    print("\n" + "=" * 70)
+    print(f" {config.MODEL_DISPLAY_NAMES[model_name]} ({model_name}), параметрів: {n_params:,}")
+    print("=" * 70)
 
-    model = PropagandaBiLSTM(
-        vocab_size=len(vocab),
-        embedding_dim=config.EMBEDDING_DIM,
-        hidden_dim=config.HIDDEN_DIM,
-        num_classes=config.NUM_CLASSES,
-        num_layers=config.NUM_LAYERS,
-        bidirectional=config.BIDIRECTIONAL,
-        dropout=config.DROPOUT
-    ).to(config.DEVICE)
+    epochs_log = []
+    best_f1, best_epoch, epochs_without_improvement = -1.0, 0, 0
+    start = time.time()
 
-    criterion = nn.CrossEntropyLoss()
-    optimizer = Adam(model.parameters(), lr=config.LEARNING_RATE)
-
-    best_f1 = -1.0
     for epoch in range(1, config.EPOCHS + 1):
-        tr_loss, tr_acc, tr_f1 = train_epoch(model, train_loader, criterion, optimizer, config.DEVICE)
-        vl_loss, vl_acc, vl_f1, _, _ = evaluate(model, val_loader, criterion, config.DEVICE)
+        tr_loss, tr_acc, tr_f1 = train_epoch(model, train_loader, criterion, optimizer, device)
+        vl_loss, vl_acc, vl_f1, _, _, _ = evaluate_epoch(model, val_loader, criterion, device)
 
+        epochs_log.append({
+            "epoch": epoch,
+            "train_loss": tr_loss, "train_acc": tr_acc, "train_f1": tr_f1,
+            "val_loss": vl_loss, "val_acc": vl_acc, "val_f1": vl_f1,
+        })
         print(
-            f"Эпоха [{epoch:02d}/{config.EPOCHS:02d}] "
+            f"Епоха [{epoch:02d}/{config.EPOCHS:02d}] "
             f"| Train Loss: {tr_loss:.4f} Acc: {tr_acc:.3f} F1: {tr_f1:.3f} "
             f"| Val Loss: {vl_loss:.4f} Acc: {vl_acc:.3f} F1: {vl_f1:.3f}"
         )
 
         if vl_f1 > best_f1:
-            best_f1 = vl_f1
-            torch.save(model.state_dict(), config.MODEL_SAVE_PATH)
-            print(f"  --> Сохранены веса лучшей модели (Macro-F1 = {best_f1:.4f})")
+            best_f1, best_epoch, epochs_without_improvement = vl_f1, epoch, 0
+            torch.save(model.state_dict(), config.MODEL_SAVE_PATHS[model_name])
+            print(f"  --> Збережено найкращі ваги (Val Macro-F1 = {best_f1:.4f})")
+        else:
+            epochs_without_improvement += 1
+            if epochs_without_improvement >= config.EARLY_STOPPING_PATIENCE:
+                print(f"  Рання зупинка: {config.EARLY_STOPPING_PATIENCE} епох без покращення.")
+                break
 
-    print("\n" + "=" * 60)
-    print(" Результаты на валидационной выборке")
-    print("=" * 60)
-    model.load_state_dict(torch.load(config.MODEL_SAVE_PATH, map_location=config.DEVICE, weights_only=True))
-    _, _, _, y_true, y_pred = evaluate(model, val_loader, criterion, config.DEVICE)
+    seconds = time.time() - start
+    print(f"Найкраща епоха: {best_epoch}, Val Macro-F1: {best_f1:.4f}, час: {seconds:.0f} с")
 
-    target_names = [config.ID_TO_LABEL[i] for i in range(config.NUM_CLASSES)]
-    print(classification_report(y_true, y_pred, target_names=target_names, zero_division=0))
-    print(f"Веса сохранены в: {config.MODEL_SAVE_PATH}")
+    return {
+        "epochs": epochs_log,
+        "best_epoch": best_epoch,
+        "best_val_f1": best_f1,
+        "params": n_params,
+        "train_seconds": seconds,
+    }
+
+
+def load_history() -> dict:
+    if os.path.exists(config.TRAINING_HISTORY_PATH):
+        with open(config.TRAINING_HISTORY_PATH, "r", encoding="utf-8") as f:
+            return json.load(f)
+    return {}
+
+
+def save_history(history: dict):
+    with open(config.TRAINING_HISTORY_PATH, "w", encoding="utf-8") as f:
+        json.dump(history, f, ensure_ascii=False, indent=2)
+
+
+def plot_training_curves(history: dict, save_path: str):
+    """Validation loss and macro-F1 per epoch for every trained model."""
+    fig, axes = plt.subplots(1, 2, figsize=(13, 5))
+
+    for name in config.NEURAL_MODEL_NAMES:
+        if name not in history:
+            continue
+        epochs = [e["epoch"] for e in history[name]["epochs"]]
+        label = config.MODEL_DISPLAY_NAMES[name]
+        axes[0].plot(epochs, [e["val_loss"] for e in history[name]["epochs"]], marker="o", label=label)
+        axes[1].plot(epochs, [e["val_f1"] for e in history[name]["epochs"]], marker="o", label=label)
+
+    axes[0].set_title("Val Loss за епохами")
+    axes[1].set_title("Val Macro-F1 за епохами")
+    for ax in axes:
+        ax.set_xlabel("Епоха")
+        ax.grid(alpha=0.3)
+        ax.legend()
+    axes[0].set_ylabel("Loss")
+    axes[1].set_ylabel("Macro-F1")
+
+    plt.tight_layout()
+    plt.savefig(save_path, dpi=200)
+    plt.close(fig)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--models", nargs="+", default=config.NEURAL_MODEL_NAMES,
+                        choices=config.NEURAL_MODEL_NAMES,
+                        help="які моделі навчати (за замовчуванням усі три)")
+    args = parser.parse_args()
+
+    set_seed(config.SEED)
+    device = config.DEVICE
+    print(f"Пристрій: {device}")
+    if device.type == "cuda":
+        print(f"Відеокарта: {torch.cuda.get_device_name(0)}")
+
+    lexicon = load_hate_lexicon()
+    train_full = load_train_data(lexicon)
+    train_df, val_df = split_train_val(train_full)
+    print(f"Train: {len(train_df)}, Val: {len(val_df)}")
+
+    # The vocabulary is built on the training split only
+    vocab = Vocabulary()
+    vocab.build_vocab(train_df["content"].tolist())
+    vocab.save(config.VOCAB_SAVE_PATH)
+    print(f"Словник: {len(vocab)} слів")
+
+    class_weights = compute_class_weights(train_df["label"].tolist())
+    print("Ваги класів:",
+          {config.ID_TO_SHORT_LABEL[i]: round(float(w), 3) for i, w in enumerate(class_weights)})
+
+    history = load_history()
+    for model_name in args.models:
+        history[model_name] = train_model(
+            model_name, vocab, train_df, val_df, class_weights, device
+        )
+        save_history(history)  # saved after every model in case of interruption
+
+    plot_training_curves(history, TRAINING_CURVES_PNG_PATH)
+
+    print("\n" + "=" * 70)
+    print(" Підсумок навчання")
+    print("=" * 70)
+    print(f"{'Модель':<30} {'Параметрів':>12} {'Епоха':>6} {'Val F1':>8} {'Час, с':>8}")
+    for name in config.NEURAL_MODEL_NAMES:
+        if name in history:
+            h = history[name]
+            print(f"{config.MODEL_DISPLAY_NAMES[name]:<30} {h['params']:>12,} "
+                  f"{h['best_epoch']:>6} {h['best_val_f1']:>8.4f} {h['train_seconds']:>8.0f}")
+    print(f"\nГрафік збережено: {TRAINING_CURVES_PNG_PATH}")
+
 
 if __name__ == "__main__":
     main()
